@@ -12,8 +12,8 @@ public class PistonMoveStructureResolverMixin {
     /*
     Edits the push limit of pistons to allow visually better
      */
-    @ModifyConstant(method = "addColumn", constant = @Constant(intValue = 12), expect = 3)
-    private int pushLimit(int orig) {
-        return Config.pushLimit;
-    }
+//    @ModifyConstant(method = "addColumn", constant = @Constant(intValue = 12), expect = 3)
+//    private int pushLimit(int orig) {
+//        return Config.pushLimit;
+//    }
 }
