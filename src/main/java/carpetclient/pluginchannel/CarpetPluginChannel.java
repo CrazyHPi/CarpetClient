@@ -81,6 +81,7 @@ public class CarpetPluginChannel {
         });
 
         ClientPlayNetworking.registerListener(REGISTER_CHANNEL, (ctx, data) -> {
+			ctx.ensureOnMainThread();
             int len = data.readableBytes();
             byte[] bytes = new byte[len];
 
@@ -94,6 +95,7 @@ public class CarpetPluginChannel {
             }
         });
         ClientPlayNetworking.registerListener(UNREGISTER_CHANNEL, (ctx, data) -> {
+			ctx.ensureOnMainThread();
             int len = data.readableBytes();
             byte[] bytes = new byte[len];
 
