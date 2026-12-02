@@ -37,6 +37,10 @@ public class CarpetPluginChannel {
 
     public static final Set<NamespacedIdentifier> REGISTERED_CHANNELS = new HashSet<>();
 
+    public static boolean isCarpetClientAvailable() {
+        return REGISTERED_CHANNELS.contains(CARPET_CLIENT_CHANNEL);
+    }
+
     public static final int GUI_ALL_DATA = 0;
     public static final int RULE_REQUEST = 1;
     public static final int VILLAGE_MARKERS = 2;

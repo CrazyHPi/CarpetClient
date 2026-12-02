@@ -1,6 +1,7 @@
 package carpetclient.mixins.gui;
 
 import carpetclient.gui.ConfigGUI;
+import carpetclient.pluginchannel.CarpetPluginChannel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.menu.GameMenuScreen;
 import net.minecraft.client.gui.screen.Screen;
@@ -47,12 +48,17 @@ public class GameMenuScreenMixin extends Screen {
         }
 
         if (guibutton.id == carpetClientID) {
-            if (Minecraft.getInstance().isIntegratedServerRunning()) {
-                return; // not available if in singleplayer or LAN server mode
+            if (!canUseCarpetClient()) {
+                return;
             }
 
             Minecraft.getInstance().openScreen(new ConfigGUI(guiIngameMenu));
         }
+    }
+
+    @Unique
+    private static boolean canUseCarpetClient() {
+        return !Minecraft.getInstance().isIntegratedServerRunning() || CarpetPluginChannel.isCarpetClientAvailable();
     }
 
     /*
@@ -82,7 +88,7 @@ public class GameMenuScreenMixin extends Screen {
 
         // Insert carpet button in main window of escape menu.
         carpetButton = new ButtonWidget(carpetClientID, gui.width / 2 - 100, insertAtYPos, 200, 20, "Carpet Client");
-        carpetButton.active = !Minecraft.getInstance().isIntegratedServerRunning();
+        carpetButton.active = canUseCarpetClient();
         buttonList.add(carpetButton);
     }
 }
