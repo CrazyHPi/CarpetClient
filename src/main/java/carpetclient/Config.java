@@ -9,6 +9,7 @@ import carpetclient.gui.chunkgrid.ChunkGridStyle;
 import carpetclient.gui.chunkgrid.GuiChunkGrid;
 import carpetclient.random.RandomtickDisplay;
 import carpetclient.rules.TickRate;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 
 import com.google.gson.*;
@@ -18,7 +19,7 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 /*
 Config class for accessing mod variables.
@@ -127,7 +128,7 @@ public class Config {
     }
 
     public static void save() {
-        String file = "config/carpetclient.cfg";
+        File file = FabricLoader.getInstance().getConfigDir().resolve("carpetclient.cfg").toFile();
         JsonObject obj = new JsonObject();
         Gson gson = new Gson();
 
@@ -154,21 +155,29 @@ public class Config {
         obj.add("chunkGridStyle", gson.toJsonTree(GuiChunkGrid.style));
 
         try {
-            FileWriter writer = new FileWriter(file);
-            writer.write((new GsonBuilder().setPrettyPrinting().create()).toJson(obj));
-            writer.close();
+            File dir = file.getParentFile();
+            if (dir != null) {
+                Files.createDirectories(dir.toPath());
+            }
+            if (!file.exists() && !file.createNewFile()) {
+                CarpetClient.LOGGER.warn("Could not create config file {}", file);
+                return;
+            }
+            try (FileWriter writer = new FileWriter(file)) {
+                writer.write((new GsonBuilder().setPrettyPrinting().create()).toJson(obj));
+            }
         } catch (IOException e) {
-            new File("config/").mkdirs();
+            CarpetClient.LOGGER.error("Could not save carpet client config", e);
         }
     }
 
     public static void load(Minecraft minecraft) {
-        String file = "config/carpetclient.cfg";
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("carpetclient.cfg");
         Gson gson = new Gson();
         JsonParser jsonParser = new JsonParser();
         String json = "";
         try {
-            json = new String(Files.readAllBytes(Paths.get(file)));
+            json = new String(Files.readAllBytes(file));
         } catch (FileNotFoundException e) {
             return;
         } catch (IOException e) {

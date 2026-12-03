@@ -2,7 +2,6 @@ package carpetclient.gui;
 
 import carpetclient.coders.Pokechu22.GuiConfigList;
 import carpetclient.gui.config.ClientRootList;
-import java.io.IOException;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 
@@ -43,7 +42,13 @@ public class ConfigGUI extends Screen {
         }
     }
 
-    // ===== RENDERING ===== //
+	@Override
+	public void removed() {
+		list.onClose();
+		super.removed();
+	}
+
+	// ===== RENDERING ===== //
     //region rendering
     @Override
     public void render(int mouseX, int mouseY, float partialTicks) {
