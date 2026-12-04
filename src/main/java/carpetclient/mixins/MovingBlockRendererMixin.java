@@ -36,14 +36,14 @@ public abstract class MovingBlockRendererMixin extends BlockEntityRenderer<Movin
 	private int destroyStage;
 
     @Inject(method = "render*",
-            at = @At(value = "INVOKE",
+            at = @At(
+                    value = "INVOKE",
                     shift = At.Shift.BEFORE,
-                    target = "net/minecraft/client/render/block/entity/MovingBlockRenderer.renderBlock (Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Lcom/mojang/blaze3d/vertex/BufferBuilder;Lnet/minecraft/world/World;Z)Z",
-                    ordinal = 3),
-            locals = LocalCapture.CAPTURE_FAILHARD
-	)
-    private void renderStateModelTE(MovingBlockEntity te, double x, double y, double z, float partialTicks, int destroyStage, float alpha, CallbackInfo ci,
-                                    BlockPos blockpos, BlockState iblockstate, Block block, Tesselator tesselator, BufferBuilder bufferbuilder, World world)
+                    target = "Lnet/minecraft/client/render/block/entity/MovingBlockRenderer;renderBlock(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Lnet/minecraft/client/render/vertex/BufferBuilder;Lnet/minecraft/world/World;Z)Z",
+                    ordinal = 3
+            )
+    )
+    private void renderStateModelTE(MovingBlockEntity te, double x, double y, double z, float partialTicks, int destroyStage, float alpha, CallbackInfo ci)
     {
         if (!Config.movableTileEntities)
             return;
@@ -54,11 +54,13 @@ public abstract class MovingBlockRendererMixin extends BlockEntityRenderer<Movin
     }
 
     @Redirect(method = "render*",
-            at = @At(value = "INVOKE",
-                    target = "net/minecraft/client/render/block/entity/MovingBlockRenderer.renderBlock(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Lcom/mojang/blaze3d/vertex/BufferBuilder;Lnet/minecraft/world/World;Z)Z",
-                    ordinal = 3)
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/render/block/entity/MovingBlockRenderer;renderBlock(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Lnet/minecraft/client/render/vertex/BufferBuilder;Lnet/minecraft/world/World;Z)Z",
+                    ordinal = 3
+            )
     )
-    private boolean renderStateModelTE(net.minecraft.client.render.block.entity.MovingBlockRenderer renderer, BlockPos pos, BlockState state, BufferBuilder buffer, World world, boolean checkSides)
+    private boolean renderStateModelTE(MovingBlockRenderer renderer, BlockPos pos, BlockState state, BufferBuilder buffer, World world, boolean checkSides)
     {
         if (Config.movableTileEntities && !((IBufferBuilder) Tesselator.getInstance().getBuffer()).getBuilding())
         {

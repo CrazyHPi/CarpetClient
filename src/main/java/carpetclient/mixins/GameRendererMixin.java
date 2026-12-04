@@ -155,8 +155,14 @@ public abstract class GameRendererMixin implements AMixinEntityRenderer {
     /**
      * fix tick rate rendering glitch rendering view bobbing
      */
-    @ModifyArg(method = {"setupCamera", "renderItemInHand"}, index = 0,
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;loadCustom(F)V"))
+    @ModifyArg(
+            method = {"setupCamera", "renderItemInHand"},
+            index = 0,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/render/GameRenderer;applyViewBobbing(F)V"
+            )
+    )
     private float tickratePlayerBobbing(float partialTicksWorld) {
         return partialTicksPlayer(partialTicksWorld);
     }
