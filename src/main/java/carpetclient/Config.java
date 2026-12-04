@@ -33,7 +33,7 @@ public class Config {
     public static boolean boundingBoxMarkers = false;
     public static boolean villageMarkers = false;
     public static int pushLimit = 12;
-    public static float tickRate = 20.0f;
+//    public static float tickRate = 20.0f;
     public static boolean playerCollisions = true;
     public static boolean ignoreEntityWhenPlacing = false;
     public static boolean movableTileEntities = false;
@@ -72,7 +72,7 @@ public class Config {
 
 
     public static ConfigBase[] CLIENTSETTINGS = new ConfigBase[] {
-            setTickRate,
+//            setTickRate,
             bucketGhostBlockFix,
             elytraFix,
             clipThroughPistons,
@@ -106,7 +106,8 @@ public class Config {
     };
 
     static {
-        setTickRate.subscribe((option, value) -> TickRate.setTickClient());
+//        setTickRate.subscribe((option, value) -> TickRate.setTickClient());
+        setTickRate.subscribe((option, value) -> {});
         randomtickingChunksVisualizer.subscribe((option, value) -> RandomtickDisplay.startStopRecording(value));
 
         villageMarkerLines.subscribe((option, value) -> VillageMarker.lines = value);
@@ -188,7 +189,7 @@ public class Config {
             JsonElement jsonTree = jsonParser.parse(json);
             if (jsonTree.isJsonObject()) {
                 JsonObject jsonObject = jsonTree.getAsJsonObject();
-                setTickRate.setValue(jsonObject.get("setTickRate").getAsBoolean());
+//                setTickRate.setValue(jsonObject.get("setTickRate").getAsBoolean());
                 bucketGhostBlockFix.setValue(jsonObject.get("bucketGhostBlockFix").getAsBoolean());
                 elytraFix.setValue(jsonObject.get("elytraFix").getAsBoolean());
                 clipThroughPistons.setValue(jsonObject.get("clipThroughPistons").getAsBoolean());

@@ -149,7 +149,7 @@ public class CarpetPluginChannel {
             ShowBoundingBoxes.getStructureComponent(data);
         }
         if (TICKRATE_CHANGES == type) {
-            TickRate.setTickRate(data);
+//            TickRate.setTickRate(data);
         }
         if (CHUNK_LOGGER == type) {
             Chunkdata.processPacket(data);

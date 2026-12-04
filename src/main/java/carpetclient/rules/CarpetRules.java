@@ -67,7 +67,7 @@ public class CarpetRules {
             Config.pistonGhostBlocksFix = getRule("pistonGhostBlocksFix").getCurrentOption();
         if (hasRule("stackableShulkersPlayerInventory"))
             Config.stackableShulkersPlayerInventory = getRule("stackableShulkersPlayerInventory").getBoolean();
-        TickRate.setTickRate(Config.tickRate);
+//        TickRate.setTickRate(Config.tickRate);
     }
 
     /**
@@ -177,7 +177,8 @@ public class CarpetRules {
             return;
         }
         String carpetServerVersion = nbt.getString("carpetVersion");
-        Config.tickRate = nbt.getFloat("tickrate");
+//        Config.tickRate = nbt.getFloat("tickrate");
+        nbt.getFloat("tickrate");
         NbtList nbttaglist = nbt.getList("ruleList", 10);
         for (int i = 0; i < nbttaglist.size(); i++) {
             NbtCompound ruleNBT = (NbtCompound) nbttaglist.getElement(i);

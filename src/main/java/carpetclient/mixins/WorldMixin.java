@@ -71,9 +71,9 @@ public class WorldMixin {
      * @param world
      * @param ent
      */
-    @Redirect(method = "tickEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;tickEntity(Lnet/minecraft/entity/Entity;)V"))
-    private void noPlayerUpdateDuringWorld(World world, Entity ent){
-        if (!(ent instanceof LocalClientPlayerEntity) || ent.isRiding())
-            world.tickEntity(ent);
-    }
+//    @Redirect(method = "tickEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;tickEntity(Lnet/minecraft/entity/Entity;)V"))
+//    private void noPlayerUpdateDuringWorld(World world, Entity ent){
+//        if (!(ent instanceof LocalClientPlayerEntity) || ent.isRiding())
+//            world.tickEntity(ent);
+//    }
 }
