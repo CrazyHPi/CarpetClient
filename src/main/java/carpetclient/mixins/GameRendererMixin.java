@@ -29,6 +29,9 @@ public abstract class GameRendererMixin {
     @Shadow
     public void renderWorld(float partialTicks, long finishTimeNano) {}
 
+    @Shadow
+    protected abstract void setupCamera(float tickDelta, int anaglyphRenderPass);
+
     /**
      * fixes the world being culled while noclipping
      */
@@ -37,8 +40,28 @@ public abstract class GameRendererMixin {
         return player.isSpectator() || (Config.creativeModeNoClip.getValue() && player.isCreative());
     }
 
-    @Inject(method = "render(FJ)V", at = @At("TAIL"))
-    private void onPostRender(float partialTicks, long startTime, CallbackInfo ci) {
+    @Inject(
+            method = "render(IFJ)V",
+            at = @At(
+                    value = "INVOKE_STRING",
+                    target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V",
+                    args = "ldc=litParticles"
+            )
+    )
+    private void onPostRenderEntities(int pass, float partialTicks, long timeSlice, CallbackInfo ci) {
+        CarpetClient.onPostRenderEntities(partialTicks);
+    }
+
+    @Inject(
+            method = "renderWorld(FJ)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/util/profiler/Profiler;pop()V",
+                    ordinal = 0
+            )
+    )
+    private void onPostRender(float partialTicks, long timeSlice, CallbackInfo ci) {
+        this.setupCamera(partialTicks, 0);
         CarpetClient.onPostRender(partialTicks);
     }
 

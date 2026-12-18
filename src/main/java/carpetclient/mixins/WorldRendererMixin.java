@@ -25,6 +25,6 @@ public class WorldRendererMixin {
 
     @Inject(method = "renderEntities", at = @At("TAIL"))
     private void postRenderEntities(Entity camera, Culler culler, float partialTicks, CallbackInfo ci) {
-        CarpetClient.onPostRenderEntities(partialTicks);
+//        CarpetClient.onPostRenderEntities(partialTicks);
     }
 }
