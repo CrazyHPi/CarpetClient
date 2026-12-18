@@ -218,7 +218,7 @@ public class ShowBoundingBoxes {
         for (int ChunkX = cnkX - 20; ChunkX < cnkX + 20; ChunkX++) {
             for (int ChunkZ = cnkZ - 20; ChunkZ < cnkZ + 20; ChunkZ++) {
                 if (mc.world.dimension.getType() == DimensionType.OVERWORLD && isSlimeChunk(ChunkX, ChunkZ, seed)) {
-                    StructureBox boundingBox = new StructureBox(ChunkX << 4, 0, ChunkZ << 4, (ChunkX << 4) + 16, 40, (ChunkZ << 4) + 16);
+                    StructureBox boundingBox = new StructureBox(ChunkX << 4, 0, ChunkZ << 4, (ChunkX << 4) + 15, 40, (ChunkZ << 4) + 15);
                     group[SLIME_CHUNKS].add(boundingBox);
                 }
             }
